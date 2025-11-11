@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم العامل -  c_DISCOUNT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- القائمة الجانبية -->
+        <div class="dashboard-sidebar">
+            <div class="dashboard-logo">
+                <a href="employee_dashboard.html">c_DISCOUNT </a>
+            </div>
+            <div class="dashboard-menu">
+                <div class="dashboard-menu-item">
+                    <a href="employee_dashboard.html" class="dashboard-menu-link active">
+                        <i class="fas fa-tachometer-alt dashboard-menu-icon"></i>
+                        لوحة التحكم
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-shopping-cart dashboard-menu-icon"></i>
+                        الطلبات
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-box dashboard-menu-icon"></i>
+                        المخزون
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="index.html" class="dashboard-menu-link">
+                        <i class="fas fa-sign-out-alt dashboard-menu-icon"></i>
+                        تسجيل الخروج
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="dashboard-main">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">لوحة تحكم العامل</h1>
+                <div class="dashboard-user">
+                    <div class="dashboard-user-img">
+                        <img src="assets/images/employee-avatar.jpg" alt="صورة العامل">
+                    </div>
+                    <div class="dashboard-user-info">
+                        <div class="dashboard-user-name"> محمد بابكر</div>
+                        <div class="dashboard-user-role">عامل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="dashboard-stats">
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon orders">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="dashboard-stat-title">الطلبات الجديدة</div>
+                    <div class="dashboard-stat-value">24</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 5.2% منذ أمس
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon products">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="dashboard-stat-title">المنتجات منخفضة المخزون</div>
+                    <div class="dashboard-stat-value">15</div>
+                    <div class="dashboard-stat-change negative">
+                        <i class="fas fa-arrow-down"></i> 3.1% منذ أمس
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon sales">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="dashboard-stat-title">الطلبات قيد التوصيل</div>
+                    <div class="dashboard-stat-value">18</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 7.3% منذ أمس
+                    </div>
+                </div>
+            </div>
+
+            <!-- الطلبات الجديدة -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title">الطلبات الجديدة</h2>
+                    <div class="dashboard-card-actions">
+                        <button class="dashboard-btn dashboard-btn-primary">تحديث</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-5478</td>
+                                <td>محمد أحمد</td>
+                                <td>20 مايو 2025</td>
+                                <td>750 ج.س</td>
+                                <td><span class="dashboard-status pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5477</td>
+                                <td>سارة خالد</td>
+                                <td>19 مايو 2025</td>
+                                <td>1,200 ج.س</td>
+                                <td><span class="dashboard-status processing">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5476</td>
+                                <td>عبدالله محمد</td>
+                                <td>18 مايو 2025</td>
+                                <td>450 ج.س</td>
+                                <td><span class="dashboard-status pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5475</td>
+                                <td>نورة سعد</td>
+                                <td>17 مايو 2025</td>
+                                <td>980 ج.س</td>
+                                <td><span class="dashboard-status pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5474</td>
+                                <td>فهد عبدالعزيز</td>
+                                <td>16 مايو 2025</td>
+                                <td>1,500 ج.س</td>
+                                <td><span class="dashboard-status processing">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- المنتجات منخفضة المخزون -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title">المنتجات منخفضة المخزون</h2>
+                    <div class="dashboard-card-actions">
+                        <button class="dashboard-btn dashboard-btn-primary">تحديث المخزون</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الفئة</th>
+                                <th>السعر</th>
+                                <th>المخزون الحالي</th>
+                                <th>الحد الأدنى</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>فستان نسائي أنيق</td>
+                                <td>ملابس نسائية</td>
+                                <td>250 ج.س</td>
+                                <td>5 قطع</td>
+                                <td>10 قطع</td>
+                                <td>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>خلاط كهربائي</td>
+                                <td>أدوات كهربائية</td>
+                                <td>350 ج.س</td>
+                                <td>7 قطع</td>
+                                <td>15 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>قميص أطفال</td>
+                                <td>ملابس أطفال</td>
+                                <td>85 ج.س</td>
+                                <td>8 قطع</td>
+                                <td>20 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>حذاء رياضي رجالي</td>
+                                <td>ملابس رجالية</td>
+                                <td>220 ج.س</td>
+                                <td>6 قطع</td>
+                                <td>12 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>مكواة بخارية</td>
+                                <td>أدوات كهربائية</td>
+                                <td>180 ج.س</td>
+                                <td>4 قطع</td>
+                                <td>10 قطع</td>
+                                <td>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

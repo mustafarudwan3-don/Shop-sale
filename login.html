@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول -  c_DISCOUNT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .login-form input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        
+        .user-type {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+        
+        .user-type.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .login-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">c_DISCOUNT </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="women.html">ملابس نسائية</a></li>
+                    <li><a href="men.html">ملابس رجالية</a></li>
+                    <li><a href="kids.html">ملابس أطفال</a></li>
+                    <li><a href="electronics.html">أدوات كهربائية</a></li>
+                </ul>
+                <div class="search-cart">
+                    <form class="search-form">
+                        <input type="text" placeholder="ابحث عن منتجات...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="login.html" class="user-icon">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- نموذج تسجيل الدخول -->
+    <section class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>تسجيل الدخول</h1>
+                <p>قم بتسجيل الدخول للوصول إلى لوحة التحكم</p>
+            </div>
+            
+            <div class="user-type-selector">
+                <div class="user-type active" id="admin-type">مسؤول النظام</div>
+                <div class="user-type" id="employee-type">عامل</div>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">تسجيل الدخول</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>هل نسيت كلمة المرور؟ <a href="#">استعادة كلمة المرور</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title"> c_DISCOUNT</h3>
+                    <p>متجرك الأول للملابس العصرية والأدوات الكهربائية بأفضل الأسعار وأعلى جودة.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <div class="footer-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="women.html">ملابس نسائية</a>
+                        <a href="men.html">ملابس رجالية</a>
+                        <a href="kids.html">ملابس أطفال</a>
+                        <a href="electronics.html">أدوات كهربائية</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">خدمة العملاء</h3>
+                    <div class="footer-links">
+                        <a href="#">حسابي</a>
+                        <a href="#">تتبع الطلب</a>
+                        <a href="#">سياسة الإرجاع</a>
+                        <a href="#">الأسئلة الشائعة</a>
+                        <a href="#">اتصل بنا</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">معلومات الاتصال</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i>شارع الوادي ام درمان ولاية الخرطوم جمهورية السودان</a>
+                        <a href="#"><i class="fas fa-phone"></i>0912345678</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@c_DISCOUNT.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 c_DISCOUNT . جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق - c_DISCOUNT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">c_DISCOUNT</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="women.html">ملابس نسائية</a></li>
+                    <li><a href="men.html">ملابس رجالية</a></li>
+                    <li><a href="kids.html">ملابس أطفال</a></li>
+                    <li><a href="electronics.html">أدوات كهربائية</a></li>
+                </ul>
+                <div class="search-cart">
+                    <form class="search-form">
+                        <input type="text" placeholder="ابحث عن منتجات...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="login.html" class="user-icon">
+                        <i class="fas fa-user"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- سلة التسوق -->
+    <section class="container">
+        <div class="cart-page">
+            <h1 class="section-title">سلة التسوق</h1>
+            
+            <div id="cart-content">
+                <!-- سيتم إضافة محتوى السلة ديناميكياً باستخدام JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">c_DISCOUNT</h3>
+                    <p>متجرك الأول للملابس العصرية والأدوات الكهربائية بأفضل الأسعار وأعلى جودة.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <div class="footer-links">
+                        <a href="index.html">الرئيسية</a>
+                        <a href="women.html">ملابس نسائية</a>
+                        <a href="men.html">ملابس رجالية</a>
+                        <a href="kids.html">ملابس أطفال</a>
+                        <a href="electronics.html">أدوات كهربائية</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">خدمة العملاء</h3>
+                    <div class="footer-links">
+                        <a href="#">حسابي</a>
+                        <a href="#">تتبع الطلب</a>
+                        <a href="#">سياسة الإرجاع</a>
+                        <a href="#">الأسئلة الشائعة</a>
+                        <a href="#">اتصل بنا</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">معلومات الاتصال</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt"></i>شارع الوادي ام درمان ولاية الخرطوم جمهورية السودان</a>
+                        <a href="#"><i class="fas fa-phone"></i> 0912345678</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@c_DISCOUNT.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 c_DISCOUNT. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عرض محتوى السلة
+            displayCart();
+        });
+
+        // دالة لعرض محتوى السلة
+        function displayCart() {
+            const cartContentContainer = document.getElementById('cart-content');
+            if (!cartContentContainer) return;
+            
+            // الحصول على سلة التسوق من localStorage
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                // إذا كانت السلة فارغة
+                cartContentContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart fa-4x"></i>
+                        <h2>سلة التسوق فارغة</h2>
+                        <p>لم تقم بإضافة أي منتجات إلى سلة التسوق بعد.</p>
+                        <a href="index.html" class="btn">العودة للتسوق</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            // حساب إجمالي السلة
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = subtotal > 0 ? 20 : 0; // رسوم الشحن
+            const total = subtotal + shipping;
+            
+            // إنشاء HTML لمحتوى السلة
+            let html = `
+                <div class="cart-items">
+            `;
+            
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h3 class="cart-item-title">${item.name}</h3>
+                            <div class="cart-item-meta">
+                                ${item.color ? `<span>اللون: ${item.color}</span>` : ''}
+                                ${item.size ? `<span>المقاس: ${item.size}</span>` : ''}
+                            </div>
+                            <div class="cart-item-price">${item.price} ج.س</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn minus" data-index="${index}">-</button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" min="1" data-index="${index}">
+                            <button class="quantity-btn plus" data-index="${index}">+</button>
+                        </div>
+                        <div class="cart-item-total">
+                            ${item.price * item.quantity} ج.س
+                        </div>
+                        <button class="cart-item-remove" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            html += `
+                </div>
+                <div class="cart-actions">
+                    <button id="clear-cart" class="btn btn-secondary">إفراغ السلة</button>
+                    <a href="index.html" class="btn">مواصلة التسوق</a>
+                </div>
+                <div class="cart-summary">
+                    <h3>ملخص الطلب</h3>
+                    <div class="summary-row">
+                        <span>المجموع الفرعي:</span>
+                        <span>${subtotal} ج.س</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>رسوم الشحن:</span>
+                        <span>${shipping} ج.س</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>المجموع الكلي:</span>
+                        <span>${total} ج.س</span>
+                    </div>
+                    <a href="checkout.html" class="checkout-btn">إتمام الطلب</a>
+                </div>
+            `;
+            
+            cartContentContainer.innerHTML = html;
+            
+            // إضافة مستمعي الأحداث
+            setupCartEvents();
+        }
+
+        // دالة لإعداد مستمعي الأحداث للسلة
+        function setupCartEvents() {
+            // أزرار تغيير الكمية
+            const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+            const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+            const quantityInputs = document.querySelectorAll('.cart-item-quantity .quantity-input');
+            const removeButtons = document.querySelectorAll('.cart-item-remove');
+            const clearCartButton = document.getElementById('clear-cart');
+            
+            // أزرار تقليل الكمية
+            minusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    updateCartItemQuantity(index, -1);
+                });
+            });
+            
+            // أزرار زيادة الكمية
+            plusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    updateCartItemQuantity(index, 1);
+                });
+            });
+            
+            // حقول إدخال الكمية
+            quantityInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const quantity = parseInt(this.value);
+                    
+                    if (quantity < 1) {
+                        this.value = 1;
+                        updateCartItemQuantity(index, 0, 1);
+                    } else {
+                        updateCartItemQuantity(index, 0, quantity);
+                    }
+                });
+            });
+            
+            // أزرار حذف العناصر
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeCartItem(index);
+                });
+            });
+            
+            // زر إفراغ السلة
+            if (clearCartButton) {
+                clearCartButton.addEventListener('click', function() {
+                    if (confirm('هل أنت متأكد من إفراغ سلة التسوق؟')) {
+                        clearCart();
+                    }
+                });
+            }
+        }
+
+        // دالة لتحديث كمية عنصر في السلة
+        function updateCartItemQuantity(index, change, newQuantity = null) {
+            // الحصول على سلة التسوق من localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (index >= 0 && index < cart.length) {
+                if (newQuantity !== null) {
+                    // تعيين كمية جديدة
+                    cart[index].quantity = newQuantity;
+                } else {
+                    // تغيير الكمية بمقدار معين
+                    cart[index].quantity += change;
+                    
+                    // التأكد من أن الكمية لا تقل عن 1
+                    if (cart[index].quantity < 1) {
+                        cart[index].quantity = 1;
+                    }
+                }
+                
+                // حفظ السلة المحدثة في localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // تحديث عرض السلة
+                displayCart();
+                
+                // تحديث عدد العناصر في السلة
+                updateCartCount();
+            }
+        }
+
+        // دالة لحذف عنصر من السلة
+        function removeCartItem(index) {
+            // الحصول على سلة التسوق من localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (index >= 0 && index < cart.length) {
+                // حذف العنصر من السلة
+                cart.splice(index, 1);
+                
+                // حفظ السلة المحدثة في localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // تحديث عرض السلة
+                displayCart();
+                
+                // تحديث عدد العناصر في السلة
+                updateCartCount();
+            }
+        }
+
+        // دالة لإفراغ السلة
+        function clearCart() {
+            // إفراغ السلة في localStorage
+            localStorage.setItem('cart', JSON.stringify([]));
+            
+            // تحديث عرض السلة
+            displayCart();
+            
+            // تحديث عدد العناصر في السلة
+            updateCartCount();
+        }
+    </script>
+</body>
+</html>

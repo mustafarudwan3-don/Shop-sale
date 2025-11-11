@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المسؤول - c_DISCOUNT </title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- القائمة الجانبية -->
+        <div class="dashboard-sidebar">
+            <div class="dashboard-logo">
+                <a href="admin_dashboard.html">c_DISCOUNT </a>
+            </div>
+            <div class="dashboard-menu">
+                <div class="dashboard-menu-item">
+                    <a href="admin_dashboard.html" class="dashboard-menu-link active">
+                        <i class="fas fa-tachometer-alt dashboard-menu-icon"></i>
+                        لوحة التحكم
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-box dashboard-menu-icon"></i>
+                        المنتجات
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-shopping-cart dashboard-menu-icon"></i>
+                        الطلبات
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-users dashboard-menu-icon"></i>
+                        المستخدمون
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-chart-bar dashboard-menu-icon"></i>
+                        التقارير
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="#" class="dashboard-menu-link">
+                        <i class="fas fa-cog dashboard-menu-icon"></i>
+                        الإعدادات
+                    </a>
+                </div>
+                <div class="dashboard-menu-item">
+                    <a href="index.html" class="dashboard-menu-link">
+                        <i class="fas fa-sign-out-alt dashboard-menu-icon"></i>
+                        تسجيل الخروج
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="dashboard-main">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">لوحة تحكم المسؤول</h1>
+                <div class="dashboard-user">
+                    <div class="dashboard-user-img">
+                        <img src="assets/images/admin-avatar.jpg" alt="صورة المسؤول">
+                    </div>
+                    <div class="dashboard-user-info">
+                        <div class="dashboard-user-name">مصطفي علي </div>
+                        <div class="dashboard-user-role">مسؤول النظام</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="dashboard-stats">
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon sales">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="dashboard-stat-title">إجمالي المبيعات</div>
+                    <div class="dashboard-stat-value">15,250 ج.س</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 12.5% منذ الشهر الماضي
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon orders">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="dashboard-stat-title">الطلبات</div>
+                    <div class="dashboard-stat-value">142</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 8.3% منذ الشهر الماضي
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon products">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="dashboard-stat-title">المنتجات</div>
+                    <div class="dashboard-stat-value">254</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 5.7% منذ الشهر الماضي
+                    </div>
+                </div>
+                <div class="dashboard-stat-card">
+                    <div class="dashboard-stat-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="dashboard-stat-title">العملاء</div>
+                    <div class="dashboard-stat-value">1,250</div>
+                    <div class="dashboard-stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 15.2% منذ الشهر الماضي
+                    </div>
+                </div>
+            </div>
+
+            <!-- أحدث الطلبات -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title">أحدث الطلبات</h2>
+                    <div class="dashboard-card-actions">
+                        <button class="dashboard-btn dashboard-btn-primary">عرض الكل</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>التاريخ</th>
+                                <th>المبلغ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-5478</td>
+                                <td>مصطفي علي</td>
+                                <td>20 مايو 2025</td>
+                                <td>750 ج.س</td>
+                                <td><span class="dashboard-status pending">قيد الانتظار</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5477</td>
+                                <td>احمد يحي</td>
+                                <td>19 مايو 2025</td>
+                                <td>1,200 ج.س</td>
+                                <td><span class="dashboard-status processing">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5476</td>
+                                <td>محمد تيه</td>
+                                <td>18 مايو 2025</td>
+                                <td>450 ج.س</td>
+                                <td><span class="dashboard-status completed">مكتمل</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5475</td>
+                                <td>عثمان جنا عرب</td>
+                                <td>17 مايو 2025</td>
+                                <td>980 ج.س</td>
+                                <td><span class="dashboard-status completed">مكتمل</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-5474</td>
+                                <td>عمر نوح</td>
+                                <td>16 مايو 2025</td>
+                                <td>1,500 ج.س</td>
+                                <td><span class="dashboard-status cancelled">ملغي</span></td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- المنتجات الأكثر مبيعاً -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-header">
+                    <h2 class="dashboard-card-title">المنتجات الأكثر مبيعاً</h2>
+                    <div class="dashboard-card-actions">
+                        <button class="dashboard-btn dashboard-btn-primary">عرض الكل</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الفئة</th>
+                                <th>السعر</th>
+                                <th>المبيعات</th>
+                                <th>المخزون</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>قميص رجالي كلاسيكي</td>
+                                <td>ملابس رجالية</td>
+                                <td>150 ج.س</td>
+                                <td>85 قطعة</td>
+                                <td>120 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>فستان نسائي أنيق</td>
+                                <td>ملابس نسائية</td>
+                                <td>250 ج.س</td>
+                                <td>72 قطعة</td>
+                                <td>65 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>خلاط كهربائي</td>
+                                <td>أدوات كهربائية</td>
+                                <td>350 ج.س</td>
+                                <td>68 قطعة</td>
+                                <td>42 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>بنطلون جينز رجالي</td>
+                                <td>ملابس رجالية</td>
+                                <td>180 ج.س</td>
+                                <td>65 قطعة</td>
+                                <td>95 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>طقم ملابس أطفال</td>
+                                <td>ملابس أطفال</td>
+                                <td>120 ج.س</td>
+                                <td>60 قطعة</td>
+                                <td>75 قطعة</td>
+                                <td>
+                                    <button class="dashboard-action-btn view"><i class="fas fa-eye"></i></button>
+                                    <button class="dashboard-action-btn edit"><i class="fas fa-edit"></i></button>
+                                    <button class="dashboard-action-btn delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
